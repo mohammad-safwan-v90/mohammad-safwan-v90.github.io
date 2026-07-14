@@ -5,6 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/mohammed-safwan-ainarkar-portfolio/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
