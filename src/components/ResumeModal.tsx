@@ -23,8 +23,8 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     };
   }, [isOpen]);
 
-  const resumeDriveUrl = 'https://drive.google.com/file/d/1JP15ubKgGyblQBnMZ9sHZBgaNgoR8ZEb/view?usp=sharing';
-  const resumeDownloadUrl = 'https://drive.google.com/uc?export=download&id=1JP15ubKgGyblQBnMZ9sHZBgaNgoR8ZEb';
+  const resumeDriveUrl = 'https://drive.google.com/file/d/1qIRuD7ZF4uy9aYfZmZQnUTSomm28bK26/view?usp=sharing';
+  const resumeDownloadUrl = 'https://drive.google.com/uc?export=download&id=1qIRuD7ZF4uy9aYfZmZQnUTSomm28bK26';
 
   const handleDownloadDirect = () => {
     // Open direct download link in a new tab
@@ -125,7 +125,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
               {/* PDF Preview Iframe */}
               <iframe
-                src="https://drive.google.com/file/d/1JP15ubKgGyblQBnMZ9sHZBgaNgoR8ZEb/preview"
+                src="https://drive.google.com/file/d/1qIRuD7ZF4uy9aYfZmZQnUTSomm28bK26/preview"
                 className="w-full h-[65vh] sm:h-[70vh] rounded-xl border border-white/5 bg-neutral-950 shadow-inner z-10"
                 allow="autoplay"
                 title="Mohammed Safwan Shaukat Ainarkar Resume"
