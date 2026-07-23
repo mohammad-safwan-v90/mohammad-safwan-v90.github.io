@@ -128,7 +128,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 src="https://drive.google.com/file/d/1qIRuD7ZF4uy9aYfZmZQnUTSomm28bK26/preview"
                 className="w-full h-[65vh] sm:h-[70vh] rounded-xl border border-white/5 bg-neutral-950 shadow-inner z-10"
                 allow="autoplay"
-                title="Mohammed Safwan Shaukat Ainarkar Resume"
+                title="Mohammad Safwan Shaukat Ainarkar Resume"
                 onLoad={() => setIsLoading(false)}
               />
 
