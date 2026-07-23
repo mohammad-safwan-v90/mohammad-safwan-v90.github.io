@@ -22,7 +22,7 @@ export const personalInfo = {
   location: 'Dapoli, Maharashtra, India',
   contact: {
     phone: '+91 96237 52650',
-    whatsapp: 'https://wa.me/919623752650?text=Hello%20Mohammed%20Safwan%2C%0A%0AI%20came%20across%20your%20cybersecurity%20portfolio%20and%20would%20like%20to%20discuss%20a%20potential%20paid%20internship%20or%20entry-level%20cybersecurity%20opportunity%20with%20you.%0A%0ACompany%3A%0APosition%3A%0A%0APlease%20let%20me%20know%20a%20convenient%20time%20to%20connect.%0A%0AKind%20regards%2C',
+    whatsapp: 'https://wa.me/919623752650?text=Hello%20Mohammad%20Safwan%2C%0A%0AI%20came%20across%20your%20cybersecurity%20portfolio%20and%20would%20like%20to%20discuss%20a%20potential%20paid%20internship%20or%20entry-level%20cybersecurity%20opportunity%20with%20you.%0A%0ACompany%3A%0APosition%3A%0A%0APlease%20let%20me%20know%20a%20convenient%20time%20to%20connect.%0A%0AKind%20regards%2C',
     email: 'msafwanainarkar3@gmail.com',
     linkedin: 'https://www.linkedin.com/in/safwanainarkar/',
     github: 'https://github.com/mohammad-safwan-v90'
