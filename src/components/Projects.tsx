@@ -73,7 +73,7 @@ export default function Projects() {
           title: 'Main Terminal Console',
           content: (
             <div className="bg-black/90 p-4 rounded-xl border border-white/5 font-mono text-[10px] sm:text-xs text-text-secondary h-48 overflow-y-auto space-y-1.5 scrollbar-thin">
-              <div className="text-text-muted">--- Mohammed Safwan Secure Banking System v1.0.0 ---</div>
+              <div className="text-text-muted">--- Mohammad Safwan Secure Banking System v1.0.0 ---</div>
               <div className="text-white font-semibold">1. [ADMIN PORTAL] Access System Records</div>
               <div className="text-white font-semibold">2. [CLIENT HUB] Access Savings Account</div>
               <div className="text-white font-semibold">3. [AUDIT ENGINE] View Security Log Entries</div>
