@@ -9,8 +9,8 @@ import {
 } from './types';
 
 export const personalInfo = {
-  name: 'Mohammed Safwan Shaukat Ainarkar',
-  shortName: 'Mohammed Safwan Ainarkar',
+  name: 'Mohammad Safwan Shaukat Ainarkar',
+  shortName: 'Mohammad Safwan Ainarkar',
   titles: [
     'Aspiring Cybersecurity Engineer',
     'Network Security Specialist',
