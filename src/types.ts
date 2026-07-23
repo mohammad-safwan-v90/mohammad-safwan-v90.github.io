@@ -1,5 +1,5 @@
 /**
- * Types and interfaces for Mohammad Safwan Ainarkar's Portfolio.
+ * Types and interfaces for Mohammad Safwan Shaukat Ainarkar's Portfolio.
  */
 
 export interface StatCard {
