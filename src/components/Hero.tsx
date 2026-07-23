@@ -185,7 +185,7 @@ Kind regards,`;
             variants={itemVariants}
             className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-4 leading-[1.1]"
           >
-            I'm <span className="text-shimmer font-extrabold">Mohammed Safwan</span>
+            I'm <span className="text-shimmer font-extrabold">Mohammad Safwan</span>
             <br />
             <span className="text-brand">Shaukat Ainarkar</span>
           </motion.h1>
@@ -336,7 +336,7 @@ Kind regards,`;
             <div className="aspect-square w-full relative overflow-hidden bg-neutral-900">
               <img
                 src="https://i.ibb.co/jPMKpL6q/IMG-20260712-195526-jpg.jpg"
-                alt="Mohammed Safwan Shaukat Ainarkar"
+                alt="Mohammad Safwan Shaukat Ainarkar"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none"
                 referrerPolicy="no-referrer"
               />
