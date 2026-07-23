@@ -23,8 +23,8 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
     };
   }, [isOpen]);
 
-  const resumeDriveUrl = 'https://drive.google.com/file/d/1qIRuD7ZF4uy9aYfZmZQnUTSomm28bK26/view?usp=sharing';
-  const resumeDownloadUrl = 'https://drive.google.com/uc?export=download&id=1qIRuD7ZF4uy9aYfZmZQnUTSomm28bK26';
+  const resumeDriveUrl = 'https://drive.google.com/file/d/1C7M8CLjzj-rwV9vDSZ-JF2eGy5w_lahQ/view?usp=sharing';
+  const resumeDownloadUrl = 'https://drive.google.com/uc?export=download&id=1C7M8CLjzj-rwV9vDSZ-JF2eGy5w_lahQ';
 
   const handleDownloadDirect = () => {
     // Open direct download link in a new tab
