@@ -169,7 +169,7 @@ export default function Contact({ triggerToast, onViewResume }: ContactProps) {
     e.preventDefault();
 
     const cleanPhone = personalInfo.contact.phone.replace(/[^\d]/g, '');
-    const messageText = `Hello Mohammed Safwan,
+    const messageText = `Hello Mohammad Safwan,
 
 I came across your cybersecurity portfolio and was impressed by your work.
 
@@ -208,7 +208,7 @@ Kind regards,`;
   };
 
   const emailSubject = "Opportunity to Connect";
-  const emailBody = `Hello Mohammed Safwan,
+  const emailBody = `Hello Mohammad Safwan,
 
 I hope you're doing well.
 
