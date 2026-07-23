@@ -10,7 +10,7 @@ interface TerminalLine {
 export default function InteractiveTerminal() {
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<TerminalLine[]>([
-    { text: 'MOHAMMED_SAFWAN_CORE SECURE OS [Version 1.0.4]', type: 'system' },
+    { text: 'MOHAMMAD_SAFWAN_CORE SECURE OS [Version 1.0.4]', type: 'system' },
     { text: 'Initial handshake: COMPLETED // Connection: SECURE', type: 'system' },
     { text: 'Type "help" to list available mainframe operations.', type: 'output' },
   ]);
@@ -64,7 +64,7 @@ export default function InteractiveTerminal() {
         break;
       case 'whoami':
         newLines.push(
-          { text: 'Mohammed Safwan Ainarkar', type: 'success' },
+          { text: 'Mohammad Safwan Ainarkar', type: 'success' },
           { text: 'Aspiring Cybersecurity Engineer', type: 'output' },
           { text: '', type: 'output' },
           { text: 'Linux • Networking • Python • Cloud • Security', type: 'success' },
