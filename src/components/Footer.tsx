@@ -7,7 +7,7 @@ interface FooterProps {
 
 export default function Footer({ triggerToast }: FooterProps) {
   const emailSubject = "Opportunity to Connect";
-  const emailBody = `Hello Mohammed Safwan,
+  const emailBody = `Hello Mohammad Safwan,
 
 I hope you're doing well.
 
@@ -132,7 +132,7 @@ Kind regards,`;
         {/* Legal copyrights */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] text-text-muted uppercase tracking-wider">
           <div>
-            © 2026 Mohammed Safwan Ainarkar. All Rights Reserved.
+            © 2026 Mohammad Safwan Ainarkar. All Rights Reserved.
           </div>
           <div className="text-right flex items-center space-x-1.5">
             <span>Designed &amp; Developed by</span>
