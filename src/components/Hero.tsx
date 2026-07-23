@@ -100,7 +100,7 @@ export default function Hero({ onViewResume, triggerToast }: HeroProps) {
   }, [terminalLineIndex]);
 
   const emailSubject = "Opportunity to Connect";
-  const emailBody = `Hello Mohammed Safwan,
+  const emailBody = `Hello Mohammad Safwan,
 
 I hope you're doing well.
 
