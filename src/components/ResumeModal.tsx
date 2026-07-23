@@ -125,7 +125,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
               {/* PDF Preview Iframe */}
               <iframe
-                src="https://drive.google.com/file/d/1qIRuD7ZF4uy9aYfZmZQnUTSomm28bK26/preview"
+                src="https://drive.google.com/file/d/1C7M8CLjzj-rwV9vDSZ-JF2eGy5w_lahQ/preview"
                 className="w-full h-[65vh] sm:h-[70vh] rounded-xl border border-white/5 bg-neutral-950 shadow-inner z-10"
                 allow="autoplay"
                 title="Mohammad Safwan Shaukat Ainarkar Resume"
