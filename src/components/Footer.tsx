@@ -1,146 +1,93 @@
-import { Github, Linkedin, Mail, Phone, ChevronUp } from 'lucide-react';
-import { personalInfo } from '../data';
+import React from 'react';
+import { ArrowUp, ArrowUpRight, FolderGit2 } from 'lucide-react';
+import { siteContent } from '../content/siteContent';
+import { SectionId } from '../types/portfolio';
 
 interface FooterProps {
-  triggerToast: (title: string, message: string, type: 'success' | 'info' | 'warning', iconType?: 'mail' | 'whatsapp' | 'phone' | 'success') => void;
+  onNavigate: (sectionId: SectionId) => void;
 }
 
-export default function Footer({ triggerToast }: FooterProps) {
-  const emailSubject = "Opportunity to Connect";
-  const emailBody = `Hello Mohammad Safwan,
-
-I hope you're doing well.
-
-Company:
-Position:
-Location:
-
-Message:
-
-
-Kind regards,`;
-
-  const emailMailtoUrl = `mailto:${personalInfo.contact.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-
-  const socialLinks = [
-    { icon: <Github className="w-4 h-4" />, href: personalInfo.contact.github, label: 'GitHub' },
-    { icon: <Linkedin className="w-4 h-4" />, href: personalInfo.contact.linkedin, label: 'LinkedIn' },
-    { icon: <Mail className="w-4 h-4" />, href: emailMailtoUrl, label: 'Email' },
-    { icon: <Phone className="w-4 h-4" />, href: personalInfo.contact.whatsapp, label: 'WhatsApp' }
-  ];
-
-  const quickLinks = [
-    { label: 'Home', id: 'home' },
-    { label: 'About', id: 'about' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Certifications', id: 'certifications' },
-    { label: 'Contact', id: 'contact' },
-  ];
-
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-bg-primary border-t border-border-subtle pt-16 pb-12 relative overflow-hidden">
-      {/* Decorative ambient glowing lines */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
-
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center justify-between pb-8 border-b border-white/5">
-          
-          {/* Logo Column */}
-          <div className="md:col-span-4 space-y-3">
-            <button
-              onClick={scrollToTop}
-              className="font-display font-bold text-xl tracking-tight text-white flex items-center text-left focus:outline-none cursor-pointer"
-            >
-              M. SAFWAN<span className="text-brand">.</span>
-            </button>
-            <p className="text-xs text-text-muted leading-relaxed font-sans max-w-sm">
-              Computer Science graduate specializing in Cloud Computing, Linux administration, cybersecurity protocols, and systems development.
+    <footer className="border-t border-[#24334D] bg-[#080D18] py-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <p className="font-display text-base font-semibold text-[#F8FAFC]">
+              {siteContent.personal.fullName}
+            </p>
+            <p className="mt-1 text-xs text-[#94A3B8]">
+              {siteContent.personal.headline} · {siteContent.personal.location}
             </p>
           </div>
 
-          {/* Quick links Column */}
-          <div className="md:col-span-5 flex flex-wrap gap-x-6 gap-y-2.5 justify-start md:justify-center">
-            {quickLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => scrollToSection(link.id)}
-                className="font-display text-xs font-semibold text-text-secondary hover:text-brand transition-colors cursor-pointer"
-              >
-                {link.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Social icons Column */}
-          <div className="md:col-span-3 flex items-center justify-start md:justify-end space-x-3">
-            {socialLinks.map((link, idx) => (
+          <div className="flex flex-wrap items-center gap-5 text-xs text-[#94A3B8]">
+            {siteContent.navigation.slice(0, 6).map((item) => (
               <a
-                key={idx}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => {
-                  if (link.label === 'Email') {
-                    triggerToast("Launching Mail Client", `Directing you to send an email to ${personalInfo.contact.email} with professional opportunity & meeting template!`, "info", "mail");
-                  } else if (link.label === 'WhatsApp') {
-                    triggerToast("Opening WhatsApp", "Initializing chat session with Safwan... Get ready to connect on WhatsApp!", "success", "whatsapp");
-                  }
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(item.id);
                 }}
-                className="w-9 h-9 border border-border-subtle rounded-full flex items-center justify-center text-text-secondary hover:text-white hover:bg-brand/10 hover:border-brand/35 transition-all duration-300 cursor-pointer"
-                title={link.label}
+                className="hover:text-[#22D3EE] transition-colors"
               >
-                {link.icon}
+                {item.label}
               </a>
             ))}
-
-            {/* Scroll to Top Arrow Button */}
-            <button
-              onClick={scrollToTop}
-              className="w-9 h-9 bg-neutral-900 border border-border-subtle text-text-secondary hover:text-brand rounded-full flex items-center justify-center hover:border-brand/40 transition-all cursor-pointer ml-4"
-              title="Scroll to Top"
+            <a
+              href="#certifications"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('certifications');
+              }}
+              className="hover:text-[#22D3EE] transition-colors"
             >
-              <ChevronUp className="w-4 h-4 animate-pulse" />
+              Certifications
+            </a>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
+            {siteContent.personal.githubUrl?.trim() && (
+              <a
+                href={siteContent.personal.githubUrl.trim()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Mohammad Safwan GitHub profile (opens in new tab)"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#22D3EE]/45 bg-[#0D1628] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#22D3EE] hover:bg-[#111D32] transition-colors whitespace-nowrap shrink-0"
+              >
+                <FolderGit2 className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+                <span>GitHub Profile</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#94A3B8]" aria-hidden="true" />
+              </a>
+            )}
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#24334D] bg-[#0D1628] px-3.5 py-2 text-xs font-medium text-[#F8FAFC] hover:border-[#22D3EE] transition-colors whitespace-nowrap shrink-0"
+            >
+              <ArrowUp className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+              <span>Back to Top</span>
             </button>
           </div>
-
         </div>
 
-        {/* Legal copyrights */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[10px] text-text-muted uppercase tracking-wider">
-          <div>
-            © 2026 Mohammad Safwan Ainarkar. All Rights Reserved.
-          </div>
-          <div className="text-right flex items-center space-x-1.5">
-            <span>Designed &amp; Developed by</span>
-            <span className="text-white font-bold">Safwan Ainarkar</span>
-          </div>
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-[#24334D]/80 pt-6 text-xs text-[#64748B]">
+          <p>
+            © {new Date().getFullYear()} {siteContent.personal.fullName}. All
+            rights reserved.
+          </p>
+          <p className="font-mono">
+            Content managed in src/content/siteContent.ts
+          </p>
         </div>
-
       </div>
     </footer>
   );
-}
+};

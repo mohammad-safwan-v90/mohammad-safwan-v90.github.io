@@ -1,152 +1,153 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
-  --color-brand: #FF4D5A;
-  --color-brand-hover: #FF6A6A;
-  --color-bg-primary: #090909;
-  --color-bg-secondary: #111111;
-  --color-bg-card: #171717;
-  --color-border-subtle: rgba(255, 255, 255, 0.08);
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #B5B5B5;
-  --color-text-muted: #808080;
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #080d18;
+  --color-surface: #0d1628;
+  --color-card: #111d32;
+  --color-primary: #3b82f6;
+  --color-cyan-accent: #22d3ee;
+  --color-ink: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-line: #24334d;
+  --color-ok: #22c55e;
+  --color-warn: #f59e0b;
 }
 
-/* Custom Base Styles */
-html {
-  scroll-behavior: smooth;
-  background-color: #090909;
-  color: #FFFFFF;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #080d18;
+    color: #f8fafc;
+    scroll-padding-top: 5.5rem;
+  }
 
-body {
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-}
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
 
-/* Luxury Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
 
-::-webkit-scrollbar-track {
-  background: #090909;
-}
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: #262626;
-  border-radius: 4px;
-}
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #FF4D5A;
-}
+    button:not(:disabled),
+    a[href] {
+      transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+      transition-duration: 180ms;
+      transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
 
-/* Modern Glowing Gradients */
-.glow-red {
-  position: absolute;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 77, 90, 0.15) 0%, rgba(0,0,0,0) 70%);
-}
+    button:not(:disabled):active {
+      transform: scale(0.985);
+    }
+  }
 
-.glow-subtle {
-  position: absolute;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.02) 0%, rgba(0,0,0,0) 80%);
-}
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
 
-/* Glassmorphism Navigation & Cards */
-.glass-nav {
-  background: rgba(9, 9, 9, 0.8);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.glass-card {
-  background: rgba(23, 23, 23, 0.6);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.glass-card:hover {
-  border-color: rgba(255, 77, 90, 0.3);
-  box-shadow: 0 10px 30px -10px rgba(255, 77, 90, 0.15);
-}
-
-/* Text Shimmer Effect */
-.text-shimmer {
-  background: linear-gradient(to right, #FFFFFF 20%, #B5B5B5 40%, #FFFFFF 60%, #B5B5B5 80%, #FFFFFF 100%);
-  background-size: 200% auto;
-  color: transparent;
-  background-clip: text;
-  -webkit-background-clip: text;
-  animation: shine 8s linear infinite;
-}
-
-@keyframes shine {
-  to {
-    background-position: 200% center;
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* Image Hover Zoom Animation */
-.img-hover-zoom {
-  overflow: hidden;
+.soc-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(36, 51, 77, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 51, 77, 0.28) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
-.img-hover-zoom img {
-  transition: transform 0.5s ease;
+.soc-radial-glow {
+  background: radial-gradient(
+    ellipse 65% 50% at 50% 0%,
+    rgba(34, 211, 238, 0.08) 0%,
+    rgba(59, 130, 246, 0.04) 45%,
+    transparent 100%
+  );
 }
 
-.img-hover-zoom:hover img {
-  transform: scale(1.08);
+.soc-card-glow {
+  transition: border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Print Stylesheet for Professional Resume Save as PDF */
+.soc-card-glow:hover {
+  box-shadow: 0 12px 30px -16px rgba(34, 211, 238, 0.22);
+}
+
+.print-only {
+  display: none;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm 12mm;
+}
+
 @media print {
-  /* Hide the root and every child except our dedicated print element */
+  html,
   body {
-    background-color: white !important;
-    background-image: none !important;
-    color: black !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
-  
-  #root, header, footer, main, .no-print, .glow-red, .glow-subtle {
+
+  .no-print {
     display: none !important;
   }
 
-  .print-only, #print-resume-element {
+  .print-only,
+  #printable-profile-summary {
     display: block !important;
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    margin: 0 !important;
-    padding: 0 !important;
-    background-color: white !important;
-    color: black !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
   }
-}
 
-/* Cursor Blink Animation - premium smooth pulse */
-@keyframes cursorBlink {
-  0%, 100% { 
-    opacity: 1; 
-    filter: drop-shadow(0 0 6px rgba(255, 77, 90, 0.8)); 
+  .print-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
-  50% { 
-    opacity: 0.15; 
-    filter: drop-shadow(0 0 0px transparent); 
-  }
-}
 
-.animate-cursor-blink {
-  animation: cursorBlink 0.8s infinite ease-in-out;
+  .print-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
 }

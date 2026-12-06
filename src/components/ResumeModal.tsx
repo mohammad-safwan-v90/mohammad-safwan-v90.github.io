@@ -1,154 +1,239 @@
-import { motion, AnimatePresence } from 'motion/react';
-import { X, Download, FileText, ExternalLink, Sparkles } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
+import {
+  AlertTriangle,
+  Download,
+  ExternalLink,
+  FileCheck2,
+  FileText,
+  Mail,
+  MessageCircle,
+  Printer,
+  X,
+} from 'lucide-react';
+import { siteContent } from '../content/siteContent';
+import {
+  getGmailComposeUrl,
+  getMailtoUrl,
+  getWhatsAppUrl,
+} from '../utils/contactLinks';
+import { SOC_EASE } from './MotionPrimitives';
+import { PrintFrameNotice } from './PrintFrameNotice';
 
 interface ResumeModalProps {
-  isOpen: boolean;
+  open: boolean;
+  reason: 'options' | 'pending' | 'unavailable';
   onClose: () => void;
+  onPrintProfileSummary: () => void;
+  printPopupBlocked: boolean;
+  onDismissPrintNotice: () => void;
 }
 
-export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
-  const [isLoading, setIsLoading] = useState(true);
+export const ResumeModal: React.FC<ResumeModalProps> = ({
+  open,
+  reason,
+  onClose,
+  onPrintProfileSummary,
+  printPopupBlocked,
+  onDismissPrintNotice,
+}) => {
+  const prefersReducedMotion = useReducedMotion();
 
-  // Prevent background scroll when modal is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      setIsLoading(true); // Reset loading state when opened
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
     };
-  }, [isOpen]);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
 
-  const resumeDriveUrl = 'https://drive.google.com/file/d/1C7M8CLjzj-rwV9vDSZ-JF2eGy5w_lahQ/view?usp=sharing';
-  const resumeDownloadUrl = 'https://drive.google.com/uc?export=download&id=1C7M8CLjzj-rwV9vDSZ-JF2eGy5w_lahQ';
+  if (!open) return null;
 
-  const handleDownloadDirect = () => {
-    // Open direct download link in a new tab
-    window.open(resumeDownloadUrl, '_blank');
-  };
-
-  const handleOpenInDrive = () => {
-    window.open(resumeDriveUrl, '_blank');
-  };
+  const { resume } = siteContent;
+  const hasUrls =
+    resume.enabled &&
+    Boolean(resume.viewUrl || resume.downloadUrl || resume.printUrl);
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 md:p-6 overflow-y-auto bg-black/85 backdrop-blur-md"
-        >
-          {/* Modal Container */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative bg-[#0d0d0d] border border-white/10 w-full max-w-5xl rounded-none sm:rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.9)] flex flex-col max-h-[100vh] sm:max-h-[90vh] overflow-hidden"
-          >
-            {/* Ambient Red Glow in background */}
-            <div className="absolute top-0 left-1/4 -translate-y-1/2 w-96 h-96 rounded-full bg-brand/5 blur-[120px] pointer-events-none" />
-
-            {/* Header / Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-4 bg-neutral-950/80 backdrop-blur px-6 py-4 border-b border-white/5 shrink-0 relative z-10">
-              <div className="flex items-center space-x-3">
-                <div className="p-2.5 bg-brand/10 text-brand rounded-xl border border-brand/20">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="flex items-center space-x-2">
-                    <h3 className="font-display font-bold text-white text-base">Safwan's Professional Resume</h3>
-                    <span className="hidden sm:inline-flex items-center space-x-1 bg-brand/10 border border-brand/20 px-2 py-0.5 rounded text-[10px] text-brand font-mono uppercase font-bold tracking-wider">
-                      <Sparkles className="w-2.5 h-2.5" />
-                      <span>Official</span>
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-text-muted font-mono uppercase tracking-wider">Format: PDF (Google Drive Hosted)</p>
-                </div>
-              </div>
-
-              {/* Action buttons */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={handleDownloadDirect}
-                  className="px-4 py-2 bg-gradient-to-r from-brand to-brand-hover text-white rounded-lg text-xs font-semibold font-display tracking-wider uppercase transition-all flex items-center space-x-1.5 cursor-pointer shadow-lg hover:shadow-brand/20"
-                  title="Download Resume PDF directly to your device"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download PDF</span>
-                </button>
-
-                <button
-                  onClick={handleOpenInDrive}
-                  className="hidden sm:flex px-4 py-2 bg-neutral-900 border border-white/5 hover:border-white/20 text-white rounded-lg text-xs font-semibold font-display tracking-wider uppercase transition-all items-center space-x-1.5 cursor-pointer hover:bg-neutral-800"
-                  title="Open resume in Google Drive to print, share or view full size"
-                >
-                  <ExternalLink className="w-3.5 h-3.5 text-text-secondary" />
-                  <span>Open in Drive</span>
-                </button>
-
-                <button
-                  onClick={onClose}
-                  className="p-2 bg-neutral-900 hover:bg-neutral-800 text-text-secondary hover:text-white rounded-lg transition-all border border-white/5 cursor-pointer ml-1"
-                  aria-label="Close"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2, ease: SOC_EASE }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#080D18]/85 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resume-modal-title"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 10 }}
+        transition={{ duration: 0.22, ease: SOC_EASE }}
+        className="w-full max-w-lg rounded-2xl border border-[#24334D] bg-[#0D1628] p-6 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-[#24334D] pb-4">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#22D3EE]/40 bg-[#111D32]">
+              <FileText className="h-5 w-5 text-[#22D3EE]" aria-hidden="true" />
+            </span>
+            <div>
+              <h3
+                id="resume-modal-title"
+                className="text-lg font-semibold text-[#F8FAFC]"
+              >
+                {resume.pendingTitle}
+              </h3>
+              <p className="font-mono text-xs text-[#94A3B8]">
+                {reason === 'unavailable'
+                  ? 'Link fallback options'
+                  : 'Curriculum Vitae · PDF'}
+              </p>
             </div>
+          </div>
 
-            {/* Resume PDF Display Frame */}
-            <div className="relative flex-1 bg-neutral-950/40 p-4 sm:p-6 overflow-hidden flex flex-col justify-center items-center min-h-[500px]">
-              
-              {/* Spinner/Skeleton while loading */}
-              {isLoading && (
-                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-neutral-950/90 gap-4">
-                  <div className="relative flex items-center justify-center">
-                    <div className="w-12 h-12 border-2 border-brand/20 border-t-brand rounded-full animate-spin" />
-                    <FileText className="w-5 h-5 text-brand absolute animate-pulse" />
-                  </div>
-                  <div className="text-center">
-                    <p className="text-sm font-display font-medium text-white tracking-wide">Retrieving Document...</p>
-                    <p className="text-xs text-text-muted font-mono mt-1">Connecting to Google Drive Secure Servers</p>
-                  </div>
-                </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close resume dialog"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#24334D] bg-[#111D32] text-[#F8FAFC] hover:border-[#22D3EE]"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <p className="mt-4 text-sm text-[#CBD5E1] leading-relaxed">
+          {reason === 'unavailable' || !hasUrls
+            ? resume.unavailableMessage
+            : resume.pendingMessage}
+        </p>
+
+        {hasUrls && (
+          <div className="mt-5 space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              {resume.viewUrl && (
+                <a
+                  href={resume.viewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#3B82F6] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] hover:bg-[#2563EB] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>View Resume</span>
+                </a>
               )}
 
-              {/* PDF Preview Iframe */}
-              <iframe
-                src="https://drive.google.com/file/d/1C7M8CLjzj-rwV9vDSZ-JF2eGy5w_lahQ/preview"
-                className="w-full h-[65vh] sm:h-[70vh] rounded-xl border border-white/5 bg-neutral-950 shadow-inner z-10"
-                allow="autoplay"
-                title="Mohammad Safwan Shaukat Ainarkar Resume"
-                onLoad={() => setIsLoading(false)}
-              />
-
-              {/* Mobile Backup Link (in case iframe has loading issues or to provide easy access) */}
-              <div className="w-full mt-4 flex flex-col sm:flex-row justify-between items-center bg-neutral-900/40 border border-white/5 rounded-xl px-4 py-3 gap-3 z-10">
-                <span className="text-xs text-text-secondary font-sans text-center sm:text-left">
-                  Having trouble viewing the embedded document?
-                </span>
-                <button
-                  onClick={handleOpenInDrive}
-                  className="text-xs font-semibold text-brand hover:text-brand-hover transition-colors flex items-center space-x-1 uppercase tracking-wider font-display cursor-pointer"
+              {resume.downloadUrl && (
+                <a
+                  href={resume.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#24334D] bg-[#111D32] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#22D3EE] transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Open directly in Google Drive</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </button>
+                  <Download className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
+              )}
+
+              {resume.printUrl && (
+                <a
+                  href={resume.printUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onClose}
+                  title={resume.printInstruction}
+                  aria-label="Print Resume in Google Drive PDF viewer (opens in new tab)"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#22D3EE]/50 bg-[#080D18] px-4 py-2.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#22D3EE] hover:bg-[#162540] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Printer className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+                  <span>Print Resume</span>
+                </a>
+              )}
+            </div>
+
+            {resume.printUrl && (
+              <p className="flex items-center gap-2 text-xs text-[#94A3B8]">
+                <Printer className="h-3.5 w-3.5 text-[#22D3EE] shrink-0" aria-hidden="true" />
+                <span>{resume.printInstruction}</span>
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className="mt-5 rounded-xl border border-[#3B82F6]/35 bg-[#080D18] p-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold text-[#F8FAFC]">
+                Concise Overview (Not the Original Resume PDF)
+              </p>
+              <p className="mt-0.5 text-[11px] text-[#94A3B8]">
+                Print a clean A4 summary or save as PDF directly from your browser.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onPrintProfileSummary}
+              aria-label="Print My Profile Summary or save as PDF using browser print dialog"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#3B82F6]/60 bg-[#111D32] px-4 py-2 text-xs font-semibold text-[#F8FAFC] hover:border-[#22D3EE] transition-colors whitespace-nowrap shrink-0"
+            >
+              <FileCheck2 className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+              <span>Print My Profile Summary</span>
+            </button>
+          </div>
+          <PrintFrameNotice
+            visible={printPopupBlocked}
+            onRetry={onPrintProfileSummary}
+            onDismiss={onDismissPrintNotice}
+          />
+        </div>
+
+        <div className="mt-6 rounded-xl border border-[#24334D] bg-[#111D32] p-4">
+          <div className="flex items-start gap-2.5 text-xs text-[#94A3B8]">
+            <AlertTriangle
+              className="h-4 w-4 text-[#F59E0B] mt-0.5 shrink-0"
+              aria-hidden="true"
+            />
+            <div className="space-y-2.5">
+              <p>{resume.unavailableMessage}</p>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={getGmailComposeUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#24334D] bg-[#080D18] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-[#22D3EE]"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+                  <span>Request via Gmail</span>
+                </a>
+                <a
+                  href={getMailtoUrl()}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#24334D] bg-[#080D18] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] hover:border-[#22D3EE]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5 text-[#94A3B8]" aria-hidden="true" />
+                  <span>Default Email App</span>
+                </a>
+                <a
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#24334D] bg-[#080D18] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] hover:border-[#22C55E]"
+                >
+                  <MessageCircle
+                    className="h-3.5 w-3.5 text-[#22C55E]"
+                    aria-hidden="true"
+                  />
+                  <span>Request on WhatsApp</span>
+                </a>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </div>
+        </div>
+      </motion.div>
+    </motion.div>
   );
-}
+};
